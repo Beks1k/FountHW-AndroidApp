@@ -1,0 +1,32 @@
+{
+  "name": "founthw-android",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "FountHW — classroom homework manager (Android app)",
+  "author": "Beks1k",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "emulators": "firebase emulators:start --only auth,firestore --project demo-founthw",
+    "test:rules": "node rules-test.mjs",
+    "test:app": "node appstate-test.mjs",
+    "build:mobile": "vite build --base=./",
+    "cap:add:android": "cap add android",
+    "cap:sync": "npm run build:mobile && cap sync android",
+    "cap:android": "npm run cap:sync && cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
+    "firebase": "^13.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.0"
+  }
+}
